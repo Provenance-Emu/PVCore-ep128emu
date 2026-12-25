@@ -2,9 +2,13 @@
 import PackageDescription
 import Foundation
 
-// Share the workspace checkout when embedded in Provenance.
-let manifest = URL(fileURLWithPath: #filePath).deletingLastPathComponent().appendingPathComponent("../../PVCoreBridgeRetro/Package.swift")
-let bridge: Package.Dependency = FileManager.default.fileExists(atPath: manifest.path)
+// Only Provenance's explicit submodule layout uses the app's gitlink.
+// A standalone checkout always resolves the reviewed remote revision.
+let packageRoot = URL(fileURLWithPath: #filePath).deletingLastPathComponent()
+let appRoot = packageRoot.deletingLastPathComponent().deletingLastPathComponent()
+let isAppWrapper = packageRoot.path.hasSuffix("/Cores/ep128emu")
+    && FileManager.default.fileExists(atPath: appRoot.appendingPathComponent("Provenance.xcodeproj/project.pbxproj").path)
+let bridge: Package.Dependency = isAppWrapper
     ? .package(path: "../../PVCoreBridgeRetro")
     : .package(url: "https://github.com/Provenance-Emu/PVCoreBridgeRetro.git", revision: "ea5f8d987e66b4c9069403cd9e207f4a172fd032")
 
