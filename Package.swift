@@ -1,5 +1,16 @@
 // swift-tools-version:6.0
 import PackageDescription
+import Foundation
+
+// Only Provenance's explicit submodule layout uses the app's gitlink.
+// A standalone checkout always resolves the reviewed remote revision.
+let packageRoot = URL(fileURLWithPath: #filePath).deletingLastPathComponent()
+let appRoot = packageRoot.deletingLastPathComponent().deletingLastPathComponent()
+let isAppWrapper = packageRoot.path.hasSuffix("/Cores/ep128emu")
+    && FileManager.default.fileExists(atPath: appRoot.appendingPathComponent("Provenance.xcodeproj/project.pbxproj").path)
+let bridge: Package.Dependency = isAppWrapper
+    ? .package(path: "../../PVCoreBridgeRetro")
+    : .package(url: "https://github.com/Provenance-Emu/PVCoreBridgeRetro.git", revision: "ea5f8d987e66b4c9069403cd9e207f4a172fd032")
 
 let package = Package(
     name: "PVEP128Emu",
@@ -9,7 +20,7 @@ let package = Package(
         .library(name: "PVEP128Emu-Dynamic", type: .dynamic, targets: ["PVEP128Emu"])
     ],
     dependencies: [
-        .package(url: "https://github.com/Provenance-Emu/PVCoreBridgeRetro.git", revision: "ea5f8d987e66b4c9069403cd9e207f4a172fd032"),
+        bridge,
         .package(url: "https://github.com/Provenance-Emu/PVCoreSDK.git", revision: "9248e05e2560f88a521ad55a3f672a73ca655459"),
         .package(url: "https://github.com/Provenance-Emu/PVLogging.git", .upToNextMinor(from: "1.0.1")),
         .package(url: "https://github.com/Provenance-Emu/PVPlists.git", exact: "1.0.0")
