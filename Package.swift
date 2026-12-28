@@ -10,7 +10,7 @@ let isAppWrapper = packageRoot.path.hasSuffix("/Cores/ep128emu")
     && FileManager.default.fileExists(atPath: appRoot.appendingPathComponent("Provenance.xcodeproj/project.pbxproj").path)
 let bridge: Package.Dependency = isAppWrapper
     ? .package(path: "../../PVCoreBridgeRetro")
-    : .package(url: "https://github.com/Provenance-Emu/PVCoreBridgeRetro.git", revision: "1cca4279b21e89f73cffefbe199e4bdba095a0c8")
+    : .package(url: "https://github.com/Provenance-Emu/PVCoreBridgeRetro.git", revision: "47071768e5aa591965ca8db1da7c37fab26c73f0")
 
 let package = Package(
     name: "PVEP128Emu",
@@ -21,7 +21,7 @@ let package = Package(
     ],
     dependencies: [
         bridge,
-        .package(url: "https://github.com/Provenance-Emu/PVCoreSDK.git", revision: "f72064c26dbf21e9dd8ecec3ec6360b3aa7174d0"),
+        .package(url: "https://github.com/Provenance-Emu/PVCoreSDK.git", revision: "d5d70abd130d17c94cae0d6bb0a95831d31c5f1e"),
         .package(url: "https://github.com/Provenance-Emu/PVLogging.git", .upToNextMinor(from: "1.0.1")),
         .package(url: "https://github.com/Provenance-Emu/PVPlists.git", exact: "1.0.0")
     ],
